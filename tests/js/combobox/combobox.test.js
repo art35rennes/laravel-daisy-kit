@@ -25,6 +25,64 @@ describe('combobox', () => {
         unmount(root);
     });
 
+    it('ranks exact matches before prefixes and excludes scattered characters across fields', () => {
+        document.body.innerHTML = markup({ maxSuggestions: 2 });
+        const root = document.querySelector('[data-daisy-kit-module]');
+        const instance = mount(root);
+        const input = root.querySelector('input');
+        instance.setOptions(['7A-141', '7A-401', '7A-441', '7A-4170', '7A-4171', '7A-417']
+            .map(value => ({ value, label: value })));
+
+        input.value = '7a-417';
+        input.dispatchEvent(new Event('input'));
+        const suggestions = () => [...root.querySelectorAll('[role=option]')].map(option => option.dataset.value);
+        expect(suggestions()).toEqual(['7A-417', '7A-4170']);
+
+        instance.setOptions(['7A-141', '7A-401', '7A-441', '7A-417'].map(value => ({ value, label: value })));
+        expect(suggestions()).toEqual(['7A-417']);
+        unmount(root);
+    });
+
+    it('keeps an empty edit separate from a single selection until confirmed or dismissed', () => {
+        document.body.innerHTML = markup({
+            name: 'desk',
+            value: 'old',
+            options: [{ value: 'old', label: '7A-141' }, { value: 'next', label: '7A-417' }],
+        });
+        const root = document.querySelector('[data-daisy-kit-module]');
+        const instance = mount(root);
+        const input = root.querySelector('input');
+        const type = value => {
+            input.value = value;
+            input.dispatchEvent(new Event('input'));
+        };
+        const keydown = key => input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+
+        input.focus();
+        expect(input.value).toBe('7A-141');
+        type('2');
+        type('');
+        instance.setOptions(instance.getOptions());
+        expect(input.value).toBe('');
+        expect(root.querySelector('[name=desk]').value).toBe('old');
+        keydown('Escape');
+        expect(input.value).toBe('7A-141');
+
+        type('7a-141');
+        root.querySelector('[data-value=old]').click();
+        expect(input.value).toBe('7A-141');
+        expect(input.getAttribute('aria-expanded')).toBe('false');
+
+        type('');
+        type('7a-417');
+        keydown('ArrowDown');
+        keydown('Enter');
+        expect(input.value).toBe('7A-417');
+        expect(root.querySelector('[name=desk]').value).toBe('next');
+        expect(document.activeElement).toBe(input);
+        unmount(root);
+    });
+
     it('filters locally, emits changes, and serializes repeated Laravel fields', () => {
         document.body.innerHTML = markup({ name: 'users', multiple: true, allowCustom: true, options: [{ value: 'ada', label: 'Ada Lovelace' }, { value: 'grace', label: 'Grace Hopper' }] });
         const root = document.querySelector('[data-daisy-kit-module]');

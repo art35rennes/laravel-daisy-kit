@@ -7,6 +7,13 @@
 - Keep Combobox suggestions and empty states on semantic theme surfaces without a light halo in dark themes.
 - Keep selected Combobox token labels readable when a theme's primary color has insufficient contrast on its soft background.
 
+## [6.1.5] - 2026-12-23
+
+### Fixed
+
+- Rank Combobox matches per configured field so exact matches precede prefixes and scattered characters no longer match.
+- Keep an empty single-select search editable while preserving the committed form value until a new choice is confirmed.
+
 ## [6.1.4] - 2026-10-24
 
 ### Security

@@ -1,5 +1,5 @@
 import '../css/combobox.css';
-import { compareItems, rankItem } from '@tanstack/match-sorter-utils';
+import { compareItems, rankItem, rankings } from '@tanstack/match-sorter-utils';
 import { createMountable } from './core/mountable.js';
 import { createInstanceIdentifier } from './core/identifiers.js';
 
@@ -179,6 +179,10 @@ function initialize(root, configuration) {
         ? [...new Set(configuration.searchFields.filter(field => allowedSearchFields.includes(field)))]
         : [];
     const searchFields = configuredSearchFields.length > 0 ? configuredSearchFields : allowedSearchFields;
+    const ranking = {
+        accessors: searchFields.map(field => option => option[field]),
+        threshold: rankings.CONTAINS,
+    };
     const labels = {
         loading: configuration.labels?.loading || 'Loading suggestions…',
         noResults: configuration.labels?.noResults || 'No matching suggestions.',
@@ -198,6 +202,7 @@ function initialize(root, configuration) {
     let timer = null;
     let destroyed = false;
     let query = '';
+    let editing = false;
     let opened = false;
     let loading = false;
     let loadedQuery = null;
@@ -222,7 +227,7 @@ function initialize(root, configuration) {
         return options
             .map((option) => ({
                 option,
-                rank: rankItem(searchFields.map(field => option[field]).join(' '), query),
+                rank: rankItem(option, query, ranking),
             }))
             .filter(({ rank }) => rank.passed)
             .sort((left, right) => compareItems(left.rank, right.rank))
@@ -349,8 +354,16 @@ function initialize(root, configuration) {
         popup.hidden = !opened;
         input.setAttribute('aria-expanded', String(opened));
         toggle?.setAttribute('aria-expanded', String(opened));
-        input.value = multiple ? query : (query !== '' ? query : (values[0] ? optionFor(values[0]).label : ''));
+        input.value = multiple || editing ? query : (values[0] ? optionFor(values[0]).label : '');
         updatePlacement();
+    }
+
+    function resetSingleEdit() {
+        if (multiple) return;
+
+        query = '';
+        editing = false;
+        activeIndex = -1;
     }
 
     function setValues(next, notify = true) {
@@ -366,6 +379,7 @@ function initialize(root, configuration) {
             return false;
         }
 
+        resetSingleEdit();
         values = normalized;
         render();
         if (notify) {
@@ -463,6 +477,7 @@ function initialize(root, configuration) {
 
     function close() {
         const wasOpen = opened;
+        resetSingleEdit();
         opened = false;
         activeIndex = -1;
         render();
@@ -471,7 +486,9 @@ function initialize(root, configuration) {
     }
 
     function select(value) {
-        if (optionFor(value).disabled || !canAdd(value)) return false;
+        if (optionFor(value).disabled) return false;
+        if (!multiple && values[0] === value) return close();
+        if (!canAdd(value)) return false;
 
         query = '';
         activeIndex = -1;
@@ -508,6 +525,7 @@ function initialize(root, configuration) {
     }
 
     const onInput = () => {
+        editing = true;
         query = input.value;
         opened = true;
         emit(root, 'query', { query });
