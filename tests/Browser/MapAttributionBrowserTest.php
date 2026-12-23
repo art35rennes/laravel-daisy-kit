@@ -12,6 +12,8 @@ it('keeps the legally required Leaflet attribution readable in the host theme', 
         ->assertNoSmoke()
         ->assertScript("(() => { const attribution = document.querySelector('{$attribution}'); const link = attribution?.querySelector('a[href$=\"leafletjs.com\"]'); return Boolean(attribution && link && getComputedStyle(attribution).visibility !== 'hidden' && getComputedStyle(link).visibility !== 'hidden'); })()");
 
+    $page->page()->injectAxe();
+
     foreach (['light', 'dark'] as $theme) {
         $page->script("document.documentElement.dataset.theme = '{$theme}';");
 
