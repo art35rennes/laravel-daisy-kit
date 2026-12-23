@@ -7,6 +7,15 @@
 - Keep Combobox suggestions and empty states on semantic theme surfaces without a light halo in dark themes.
 - Keep selected Combobox token labels readable when a theme's primary color has insufficient contrast on its soft background.
 
+## [6.1.6] - 2026-12-23
+
+### Maintenance
+
+- Refresh PHP, npm and Vite host locks, rebuild distribution assets and update CI actions.
+- Use the public Leaflet.markercluster 2 entry point and upgrade Match Sorter to 9.
+- Upgrade Vitest and coverage to 5, jsdom to 31 and the PHP formatter plugin to 0.26.
+- Build with Node 24.24.0 and pin Playwright 1.65.1 for Pest browser compatibility.
+
 ## [6.1.5] - 2026-12-23
 
 ### Fixed

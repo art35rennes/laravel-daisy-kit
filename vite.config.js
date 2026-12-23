@@ -22,7 +22,6 @@ export default defineConfig({
     base: './',
     plugins: [inject({
         include: [
-            '**/node_modules/leaflet.markercluster/src/**',
             '**/node_modules/leaflet-gesture-handling/dist/**',
         ],
         L: ['leaflet', 'default'],

@@ -3,8 +3,7 @@
 Runtime dependencies distributed with Laravel Daisy Kit v6. Versions below come from package-lock.json.
 The package itself is MIT licensed; see LICENSE. Host dependencies retain their own licenses.
 
-## Trix 2.1.19
-
+## Trix 2.1.21
 License: MIT
 
 ```text
@@ -29,8 +28,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## @dagrejs/dagre 3.1.1
-
+## @dagrejs/dagre 3.1.5
 License: MIT
 
 
@@ -59,8 +57,7 @@ THE SOFTWARE.
 ```
 
 
-## @dagrejs/graphlib 4.0.5
-
+## @dagrejs/graphlib 4.1.0
 License: MIT
 
 
@@ -89,8 +86,7 @@ THE SOFTWARE.
 ```
 
 
-## @tanstack/match-sorter-utils 8.19.4
-
+## @tanstack/match-sorter-utils 9.2.6
 License: MIT
 
 
@@ -121,8 +117,7 @@ SOFTWARE.
 ```
 
 
-## @tanstack/store 0.11.1
-
+## @tanstack/store 0.11.3
 License: MIT
 
 
@@ -153,8 +148,7 @@ SOFTWARE.
 ```
 
 
-## @tanstack/table-core 9.2.3
-
+## @tanstack/table-core 9.3.7
 License: MIT
 
 
@@ -185,8 +179,7 @@ SOFTWARE.
 ```
 
 
-## @turf/area 7.4.0
-
+## @turf/area 7.5.1
 License: MIT
 
 
@@ -216,8 +209,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/boolean-disjoint 7.4.0
-
+## @turf/boolean-disjoint 7.5.1
 License: MIT
 
 
@@ -247,8 +239,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/boolean-intersects 7.4.0
-
+## @turf/boolean-intersects 7.5.1
 License: MIT
 
 
@@ -278,8 +269,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/boolean-point-in-polygon 7.4.0
-
+## @turf/boolean-point-in-polygon 7.5.1
 License: MIT
 
 
@@ -309,8 +299,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/distance 7.4.0
-
+## @turf/distance 7.5.1
 License: MIT
 
 
@@ -340,8 +329,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/helpers 7.4.0
-
+## @turf/helpers 7.5.1
 License: MIT
 
 
@@ -371,8 +359,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/invariant 7.4.0
-
+## @turf/invariant 7.5.1
 License: MIT
 
 
@@ -402,8 +389,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/length 7.4.0
-
+## @turf/length 7.5.1
 License: MIT
 
 
@@ -433,8 +419,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/line-intersect 7.4.0
-
+## @turf/line-intersect 7.5.1
 License: MIT
 
 
@@ -464,8 +449,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/meta 7.4.0
-
+## @turf/meta 7.5.1
 License: MIT
 
 
@@ -495,8 +479,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## @turf/polygon-to-line 7.4.0
-
+## @turf/polygon-to-line 7.5.1
 License: MIT
 
 
@@ -527,7 +510,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 ## @types/geojson 7946.0.16
-
 License: MIT
 
 
@@ -559,7 +541,6 @@ MIT License
 
 
 ## core-util-is 1.0.3
-
 License: MIT
 
 
@@ -588,8 +569,7 @@ IN THE SOFTWARE.
 ```
 
 
-## docx-preview 0.4.0
-
+## docx-preview 0.4.1
 License: Apache-2.0
 
 
@@ -801,7 +781,6 @@ Apache License
 
 
 ## immediate 3.0.6
-
 License: MIT
 
 
@@ -832,7 +811,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 ## inherits 2.0.4
-
 License: ISC
 
 
@@ -858,7 +836,6 @@ PERFORMANCE OF THIS SOFTWARE.
 
 
 ## isarray 1.0.0
-
 License: MIT
 
 ```text
@@ -886,8 +863,7 @@ SOFTWARE.
 ```
 
 
-## jszip 3.10.1
-
+## jszip 3.10.2
 License: (MIT OR GPL-3.0-or-later)
 
 
@@ -1549,7 +1525,6 @@ copy of the Program in return for a fee.
 
 
 ## leaflet 1.9.4
-
 License: BSD-2-Clause
 
 
@@ -1586,7 +1561,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 ## leaflet-gesture-handling 1.2.2
-
 License: MIT
 
 
@@ -1617,8 +1591,7 @@ SOFTWARE.
 ```
 
 
-## leaflet.markercluster 1.5.3
-
+## leaflet.markercluster 2.0.0
 License: MIT
 
 ```text
@@ -1646,7 +1619,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 ## lie 3.3.0
-
 License: MIT
 
 
@@ -1664,7 +1636,6 @@ The above copyright notice and this permission notice shall be included in all c
 
 
 ## pako 1.0.11
-
 License: (MIT AND Zlib)
 
 
@@ -1695,8 +1666,7 @@ THE SOFTWARE.
 ```
 
 
-## pdfjs-dist 6.3.289
-
+## pdfjs-dist 6.5.438
 License: Apache-2.0
 
 
@@ -1883,7 +1853,6 @@ Apache License
 
 
 ## point-in-polygon-hao 1.2.4
-
 License: MIT
 
 
@@ -1914,7 +1883,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 ## point-in-polygon-hao/node_modules/robust-predicates 3.0.3
-
 License: Unlicense
 
 
@@ -1949,7 +1917,6 @@ For more information, please refer to <http://unlicense.org>
 
 
 ## process-nextick-args 2.0.1
-
 License: MIT
 
 
@@ -1979,7 +1946,6 @@ SOFTWARE.**
 
 
 ## readable-stream 2.3.8
-
 License: MIT
 
 
@@ -2037,7 +2003,6 @@ IN THE SOFTWARE.
 
 
 ## remove-accents 0.5.0
-
 License: MIT
 
 
@@ -2069,7 +2034,6 @@ SOFTWARE.
 
 
 ## robust-predicates 2.0.4
-
 License: Unlicense
 
 
@@ -2104,7 +2068,6 @@ For more information, please refer to <http://unlicense.org>
 
 
 ## safe-buffer 5.1.2
-
 License: MIT
 
 
@@ -2136,7 +2099,6 @@ THE SOFTWARE.
 
 
 ## setimmediate 1.0.5
-
 License: MIT
 
 
@@ -2166,8 +2128,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-## signature_pad 5.1.4
-
+## signature_pad 5.1.9
 License: MIT
 
 
@@ -2199,7 +2160,6 @@ SOFTWARE.
 
 
 ## sortablejs 1.15.7
-
 License: MIT
 
 
@@ -2231,7 +2191,6 @@ SOFTWARE.
 
 
 ## string_decoder 1.1.1
-
 License: MIT
 
 
@@ -2288,8 +2247,7 @@ IN THE SOFTWARE.
 ```
 
 
-## terra-draw 1.32.3
-
+## terra-draw 1.41.0
 License: MIT
 
 ```text
@@ -2303,8 +2261,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ```
 
 
-## terra-draw-leaflet-adapter 1.3.0
-
+## terra-draw-leaflet-adapter 1.4.0
 License: MIT
 
 ```text
@@ -2319,7 +2276,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 
 ## tinyqueue 2.0.3
-
 License: ISC
 
 
@@ -2344,8 +2300,7 @@ THIS SOFTWARE.
 ```
 
 
-## tslib 2.8.1
-
+## tslib 2.9.1
 License: 0BSD
 
 
@@ -2368,7 +2323,6 @@ PERFORMANCE OF THIS SOFTWARE.
 
 
 ## util-deprecate 1.0.2
-
 License: MIT
 
 
@@ -2401,8 +2355,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## Prettier 3.9.6
-
+## Prettier 3.10.3
 License: MIT
 
 ```text
@@ -2417,8 +2370,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ```
 
 
-## @prettier/plugin-php 0.25.0
-
+## @prettier/plugin-php 0.26.0
 License: MIT
 
 ```text
@@ -2433,8 +2385,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ```
 
 
-## sql-formatter 15.8.2
-
+## sql-formatter 15.10.1
 License: MIT
 
 ```text

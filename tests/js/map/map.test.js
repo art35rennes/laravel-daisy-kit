@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
     layers: [],
     leafletMap: vi.fn(),
     markers: [],
-    mergeIconOptions: vi.fn(),
+    iconOptions: {},
     scales: [],
     tiles: [],
     wms: [],
@@ -41,7 +41,7 @@ function layer() {
 
 vi.mock('leaflet', () => ({
     default: {
-        Icon: { Default: { mergeOptions: mocks.mergeIconOptions } },
+        Icon: { Default: { mergeOptions: (options) => Object.assign(mocks.iconOptions, options) } },
         control: {
             scale: vi.fn(() => {
                 const control = { addTo: vi.fn(() => control) };
@@ -95,7 +95,7 @@ vi.mock('leaflet', () => ({
     },
 }));
 
-vi.mock('leaflet.markercluster/src/index.js', () => ({
+vi.mock('leaflet.markercluster', () => ({
     MarkerClusterGroup: class {
         addLayer = vi.fn();
         addTo = vi.fn(() => {
@@ -226,11 +226,11 @@ describe('map entry', () => {
     });
 
     it('configures Leaflet marker assets through Vite URLs', () => {
-        expect(mocks.mergeIconOptions).toHaveBeenCalledWith(expect.objectContaining({
+        expect(mocks.iconOptions).toMatchObject({
             iconRetinaUrl: expect.any(String),
             iconUrl: expect.any(String),
             shadowUrl: expect.any(String),
-        }));
+        });
     });
 
     it('binds composable menus, duplicate responsive actions and host action events', async () => {

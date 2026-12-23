@@ -1,7 +1,13 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, unmount, getInstance } from '../../../resources/js/code-editor.js';
 import { EditorView } from '@codemirror/view';
 import { foldedRanges } from '@codemirror/language';
+
+// jsdom has no layout engine. CodeMirror measures ranges on the next frame.
+if (!Range.prototype.getClientRects) {
+    Object.defineProperty(Range.prototype, 'getClientRects', { configurable: true, value: () => [] });
+    afterAll(() => { delete Range.prototype.getClientRects; });
+}
 
 const roots = [];
 function fixture(config = {}) {

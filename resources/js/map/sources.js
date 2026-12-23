@@ -60,7 +60,7 @@ export async function createSources({ L, configuration, emit, map, root, signal 
     async function createMarkerContainer() {
         if (!configuration.cluster) return map;
 
-        const { MarkerClusterGroup } = await import('leaflet.markercluster/src/index.js');
+        const { MarkerClusterGroup } = await import('leaflet.markercluster');
         if (signal.aborted) return map;
 
         const clusterOptions = { ...configuration.cluster };

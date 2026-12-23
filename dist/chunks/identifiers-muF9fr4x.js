@@ -1,0 +1,1 @@
+var e=0;function t(t){let n=globalThis.crypto?.randomUUID;return`${t}-${typeof n==`function`?n.call(globalThis.crypto).replaceAll(`-`,``):(e+=1,`${Date.now().toString(36)}-${e.toString(36)}-${Math.random().toString(36).slice(2)}`)}`}export{t};

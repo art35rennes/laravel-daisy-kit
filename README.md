@@ -89,7 +89,7 @@ Dependency license texts are included in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NO
 
 ## Development
 
-Use patched Node.js 24.22.1+ (see `.nvmrc`) and npm with the committed lock file for reproducible builds.
+Use patched Node.js 24.24.0+ (see `.nvmrc`) and npm with the committed lock file for reproducible builds.
 
 ```bash
 composer install

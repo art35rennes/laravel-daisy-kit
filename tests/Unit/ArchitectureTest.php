@@ -157,9 +157,13 @@ it('documents the stable v6 contract with copyable examples for every module', f
     expect($contract)
         ->toMatch('/v5\\.0\\.0 or its\\s+historical alpha releases/');
 
+    $npm = json_decode((string) file_get_contents(packagePath('package-lock.json')), true, 512, JSON_THROW_ON_ERROR);
+    $composer = json_decode((string) file_get_contents(packagePath('composer.lock')), true, 512, JSON_THROW_ON_ERROR);
+    $boost = collect($composer['packages-dev'])->sole('name', 'laravel/boost');
+
     expect($dependencies)
-        ->toContain('@tanstack/table-core | 9.3.1')
-        ->toContain('Laravel Boost | 2.10.3')
+        ->toContain('@tanstack/table-core | '.$npm['packages']['node_modules/@tanstack/table-core']['version'])
+        ->toContain('Laravel Boost | '.ltrim($boost['version'], 'v'))
         ->toContain('Official source');
 });
 
